@@ -1,20 +1,17 @@
-import { useState } from 'react';
-import Navbar from './components/Navbar';
-import CartModal from './components/CartModal';
-import Products from './pages/Products';
-import { CartProvider } from './context/CartContext';
+import Navbar from './components/Navbar'
+import Products from './pages/Products'
+import CartModal from './components/CartModal'
+import { CartProvider } from './context/CartContext'
 
-const App = () => {
-  const [isCartOpen, setIsCartOpen] = useState(false);
-
+function App() {
   return (
     <CartProvider>
-      <Navbar onCartClick={() => setIsCartOpen(true)} />
+      <Navbar />
       <Products />
-      <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <CartModal />
     </CartProvider>
-  );
-};
+  )
+}
 
-export default App;
+export default App
 
